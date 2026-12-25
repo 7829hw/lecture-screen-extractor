@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lecture-screen-extractor"
+version = "0.1.0"
+description = "강의실 사진에서 프로젝터/디스플레이 화면만 찾아 정면으로 펴는 도구"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "opencv-python>=4.5.4", "pillow", "pillow-heif"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+extract-screen = "extract_screen:main"
+
+[tool.setuptools]
+py-modules = ["extract_screen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
